@@ -18,10 +18,12 @@ package controllers
 
 import base.SpecBase
 import connectors.TrustsObligedEntityOutputConnector
+import handlers.ErrorHandler
 import org.apache.pekko.stream.scaladsl.Source
 import org.apache.pekko.util.ByteString
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
+import org.scalatest.concurrent.ScalaFutures.convertScalaFuture
 import play.api.http.HeaderNames._
 import play.api.http.Status._
 import play.api.inject.bind
@@ -190,6 +192,26 @@ class ObligedEntityPdfControllerSpec extends SpecBase {
       }
 
     }
+
+    "pdfDownloadErrorView" must {
+
+      "return OK and render the internal server error template" in {
+        val application = applicationBuilder(userAnswers = Some(emptyUserAnswersForUtr)).build()
+
+        val request = FakeRequest(GET, routes.ObligedEntityPdfController.pdfDownloadError().url)
+
+        val result = route(application, request).value
+
+        val errorHandler = application.injector.instanceOf[ErrorHandler]
+        val expected     = errorHandler.internalServerErrorTemplate(request).futureValue
+
+        status(result) mustEqual OK
+        contentAsString(result) must include("Try again later.")
+
+        application.stop()
+      }
+    }
+
   }
 
 }

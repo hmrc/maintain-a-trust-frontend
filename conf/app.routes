@@ -173,3 +173,4 @@ POST       /individual-transition-declaration           controllers.transition.d
 GET        /transition-confirmation                     controllers.transition.declaration.ConfirmationController.onPageLoad()
 
 GET        /get-pdf/:identifier                         controllers.ObligedEntityPdfController.getPdf(identifier)
+GET        /pdf-error                                  controllers.ObligedEntityPdfController.pdfDownloadError()
