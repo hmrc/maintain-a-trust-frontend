@@ -203,7 +203,6 @@ class ObligedEntityPdfControllerSpec extends SpecBase {
         val result = route(application, request).value
 
         val errorHandler = application.injector.instanceOf[ErrorHandler]
-        val expected     = errorHandler.internalServerErrorTemplate(request).futureValue
 
         status(result) mustEqual OK
         contentAsString(result) must include("Try again later.")
