@@ -18,12 +18,10 @@ package controllers
 
 import base.SpecBase
 import connectors.TrustsObligedEntityOutputConnector
-import handlers.ErrorHandler
 import org.apache.pekko.stream.scaladsl.Source
 import org.apache.pekko.util.ByteString
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
-import org.scalatest.concurrent.ScalaFutures.convertScalaFuture
 import play.api.http.HeaderNames._
 import play.api.http.Status._
 import play.api.inject.bind
