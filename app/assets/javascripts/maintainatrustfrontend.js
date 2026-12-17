@@ -11,6 +11,7 @@ $(document).ready(function() {
 
             var canLoadPdf = false;
             var pdfUrl = jsRoutes.controllers.ObligedEntityPdfController.getPdf(identifier).url
+            var pdfError = jsRoutes.controllers.ObligedEntityPdfController.pdfDownloadError().url
 
             /**
              *  ajax is used to check if we can download a pdf for the given identifier
@@ -27,7 +28,7 @@ $(document).ready(function() {
                     canLoadPdf = true;
                 },
                 error: function(response, status, errorMsg) {
-                    window.location.href = pdfUrl
+                    window.location.href = pdfError
                 }
             });
 

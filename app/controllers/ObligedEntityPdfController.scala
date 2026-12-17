@@ -64,6 +64,12 @@ class ObligedEntityPdfController @Inject() (
     }
   }
 
+  def pdfDownloadError(): Action[AnyContent] = actions.auth.async { implicit request =>
+    errorHandler.customErrorPage("error.summary.title", "Error", false).map { html =>
+      Ok(html)
+    }
+  }
+
   private def handleSuccessfulGetPdfResponse(identifier: String, response: WSResponse)(implicit
     request: IdentifierRequest[AnyContent]
   ): Future[Result] = {

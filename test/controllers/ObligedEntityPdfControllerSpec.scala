@@ -190,6 +190,26 @@ class ObligedEntityPdfControllerSpec extends SpecBase {
       }
 
     }
+
+    "pdfDownloadErrorView" must {
+
+      "return OK and render the internal server error template" in {
+        val application = applicationBuilder(userAnswers = Some(emptyUserAnswersForUtr)).build()
+
+        val request = FakeRequest(GET, routes.ObligedEntityPdfController.pdfDownloadError().url)
+
+        val result = route(application, request).value
+        val body   = contentAsString(result)
+
+        status(result) mustEqual OK
+        body must include("There is a problem")
+        body must include("Contact the trusts helpline")
+        body must include("0300 322 9640")
+
+        application.stop()
+      }
+    }
+
   }
 
 }
