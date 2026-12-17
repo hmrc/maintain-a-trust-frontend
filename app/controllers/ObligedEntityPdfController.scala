@@ -65,7 +65,7 @@ class ObligedEntityPdfController @Inject() (
   }
 
   def pdfDownloadError(): Action[AnyContent] = actions.auth.async { implicit request =>
-    errorHandler.internalServerErrorTemplate.map { html =>
+    errorHandler.customErrorPage("error.summary.title", "Error", false).map { html =>
       Ok(html)
     }
   }

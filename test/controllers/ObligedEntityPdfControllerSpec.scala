@@ -201,9 +201,12 @@ class ObligedEntityPdfControllerSpec extends SpecBase {
         val request = FakeRequest(GET, routes.ObligedEntityPdfController.pdfDownloadError().url)
 
         val result = route(application, request).value
+        val body   = contentAsString(result)
 
         status(result) mustEqual OK
-        contentAsString(result) must include("Try again later.")
+        body must include("There is a problem")
+        body must include("Contact the trusts helpline")
+        body must include("0300 322 9640")
 
         application.stop()
       }
